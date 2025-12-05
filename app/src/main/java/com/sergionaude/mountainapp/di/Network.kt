@@ -2,9 +2,6 @@ package com.sergionaude.mountainapp.di
 
 import android.content.Context
 import coil.ImageLoader
-import coil.disk.DiskCache
-import coil.memory.MemoryCache
-import coil.util.CoilUtils
 import com.sergionaude.mountainapp.BuildConfig
 import com.sergionaude.mountainapp.network.NetworkService
 import com.sergionaude.mountainapp.network.RequestInterceptor
@@ -45,9 +42,12 @@ object Network {
             .client(okHttpClient)
             .baseUrl(BuildConfig.BASE_URL)
             .addConverterFactory(GsonConverterFactory.create())
+            .addCallAdapterFactory(ApiResponseCallAdapterFactory.create()) // Sandwich
             .build()
     }
 
+    @Provides
+    @Singleton
     fun provideNetworkService(retrofit: Retrofit): NetworkService{
         return retrofit.create(NetworkService::class.java)
     }

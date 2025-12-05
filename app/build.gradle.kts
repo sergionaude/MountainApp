@@ -29,10 +29,6 @@ android {
     buildTypes {
         release {
             isMinifyEnabled = false
-            proguardFiles(
-                getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro"
-            )
         }
     }
     compileOptions {
@@ -66,6 +62,9 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 
+    /**Constrain layout **/
+    implementation(libs.androidx.constraintlayout.compose)
+
     /** Room Database **/
     implementation(libs.androidx.room.runtime)
 
@@ -83,10 +82,6 @@ dependencies {
     // optional - Test helpers
     testImplementation(libs.androidx.room.testing)
 
-    // optional - Paging 3 Integration
-    implementation(libs.androidx.room.paging)
-
-
     /** OkHttp **/
     implementation(platform(libs.okhttp.bom))
     implementation(libs.okhttp)
@@ -102,4 +97,13 @@ dependencies {
 
     /** Coil **/
     implementation(libs.coil.compose)
+
+    implementation("com.github.skydoves:sandwich:2.1.3")
+    implementation("com.github.skydoves:sandwich-retrofit:2.1.3")
+
+    implementation(libs.androidx.lifecycle.livedata.ktx)
+    implementation(libs.androidx.compose.runtime)
+    implementation(libs.androidx.compose.runtime.livedata)
+    implementation(libs.androidx.hilt.navigation.compose)
+
 }

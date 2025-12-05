@@ -7,8 +7,8 @@ import androidx.room.PrimaryKey
 @Entity
 data class MountainEntity(
     @PrimaryKey
-    @ColumnInfo(name = "id") val id: Long,
-    @ColumnInfo(name = "title") val title: String,
-    @ColumnInfo(name = "image_url") val imageUrl: String,
-    @ColumnInfo(name = "height") val height: String
+    @ColumnInfo(name = "id") val id: Long? = 1,
+    @ColumnInfo(name = "title") val title: String? = "",
+    @ColumnInfo(name = "imageurl") val imageurl: String? = "",
+    @ColumnInfo(name = "height") val height: String? = ""
     )
